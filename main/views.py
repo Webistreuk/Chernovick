@@ -16,4 +16,10 @@ def index(request):
 
 
 def about(request):
-    return HttpResponse('About page')
+    context = {
+        'title': 'Home - о нас',
+        'content': 'О нас',
+        'text_on_page': "Текст о магазине"
+    }
+
+    return render(request, 'main/about.html', context)
